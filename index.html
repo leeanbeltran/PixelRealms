@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelRealm | Noticias y Novedades Gamer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <meta name="description" content="Deja tus opiniones de los videojuegos que has jugado">
+</head>
+<body>
+
+
+    <!-- Encabezado y Menú de Navegación -->
+    <header class="header">
+        <div class="logo">
+            <h1>Pixel<span>Realm</span></h1>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#noticias">Noticias</a></li>
+                <li><a href="#juegos">Juegos</a></li>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Hero (Presentación Principal) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>El Universo de los Juegos en un solo lugar</h2>
+            <p>Entérate de las reseñas y guías exclusivas.</p>
+            <a href="#noticias" class="btn">Explorar Noticias</a>
+        </div>
+    </section>
+
+    <!-- Sección de Tarjetas de Contenido (Cards) -->
+    <main id="noticias" class="main-container">
+        <h2>Noticias Destacadas</h2>
+        <div class="cards-grid">
+            
+            <article class="card">
+                <img src="imagenes/resena.jpg" alt="Reseñas de videojuegos">
+                <div class="card-content">
+                    <h3>Reseñas de videojuegos 2026</h3>
+                    <p>Checa, o deja tus reseñas sobre videojuegos que hayas jugado recientemente.</p>
+                    <a href="resenas.html">Ver más...</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="imagenes/top.jpg" alt="Top Juegos">
+                <div class="card-content">
+                    <h3>Top videojuegos del momento</h3>
+                    <p>Checa videojuegos del momento que te puedan interesar.</p>
+                    <a href="top-juegos.html">Ver más...</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="imagenes/peor.jpg" alt="Peores Juegos">
+                <div class="card-content">
+                    <h3>Top peores videojuegos del momento</h3>
+                    <p>Checa los peores juegos criticados del momento.</p>
+                    <a href="peores-juegos.html">Ver más...</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Sección de Juegos Demo / Indie -->
+    <section id="juegos" class="main-container juegos-section">
+        <h2>Juegos Demo / Indie</h2>
+        <p class="section-intro">
+            Descubre las opiniones de la comunidad sobre los juegos creados por la comunidad.
+            Lee las reseñas o comparte tu propia experiencia.
+        </p>
+
+        <div class="juegos-cta">
+            <a href="resenas-juegos.html" class="btn">Ver reseñas y dejar la tuya</a>
+        </div>
+    </section>
+
+    <!-- Ventana de Perfil -->
+    <div class="perfil-modal" id="perfil" hidden>
+        <div class="perfil-modal-fondo"></div>
+
+        <div class="perfil-modal-caja" role="dialog" aria-modal="true" aria-labelledby="perfil-titulo">
+            <button type="button" class="perfil-modal-cerrar" id="perfil-cerrar" aria-label="Cerrar">&times;</button>
+
+            <h2 id="perfil-titulo">Perfil</h2>
+            <p class="perfil-modal-intro">
+                Registra tu cuenta con tu correo de Gmail o cualquier otro correo electrónico.
+                Tu perfil se guarda en este navegador.
+            </p>
+
+            <!-- Registro de cuenta -->
+            <div class="perfil-panel" id="perfil-registro">
+                <div class="perfil-cuenta-guardada" id="perfil-cuenta-guardada" hidden>
+                    <p>
+                        Ya tienes una cuenta guardada como
+                        <strong id="perfil-guardado-nombre"></strong>
+                        (<span id="perfil-guardado-correo"></span>).
+                    </p>
+                    <div class="perfil-acciones perfil-acciones-centradas">
+                        <button type="button" class="perfil-btn" id="perfil-entrar">Entrar</button>
+                        <button type="button" class="perfil-btn perfil-btn-secundario" id="perfil-nueva-cuenta">Crear otra cuenta</button>
+                    </div>
+                </div>
+
+                <div id="perfil-form-wrapper">
+                    <h3 id="perfil-form-titulo">Crea tu cuenta</h3>
+                    <form id="form-perfil" class="resena-form">
+                        <div class="form-group">
+                            <label for="perfil-nombre">Nombre</label>
+                            <input type="text" id="perfil-nombre" name="perfil-nombre" maxlength="40"
+                                   placeholder="Ej. Alex" autocomplete="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="perfil-correo">Correo electrónico</label>
+                            <input type="email" id="perfil-correo" name="perfil-correo"
+                                   placeholder="tucorreo@gmail.com" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="perfil-password">Contraseña</label>
+                            <input type="password" id="perfil-password" name="perfil-password" minlength="6"
+                                   placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="perfil-password2">Confirmar contraseña</label>
+                            <input type="password" id="perfil-password2" name="perfil-password2" minlength="6"
+                                   placeholder="Repite tu contraseña" autocomplete="new-password" required>
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <button type="submit" class="btn">Registrar mi cuenta</button>
+                            <p id="perfil-mensaje" class="form-mensaje" role="status" aria-live="polite"></p>
+                            <small class="form-ayuda">
+                                Acepta correos de Gmail, Outlook o cualquier otro dominio.
+                                Por seguridad, tu contraseña no se guarda.
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Perfil registrado -->
+            <div class="perfil-panel" id="perfil-vista" hidden>
+                <div class="perfil-cabecera">
+                    <div class="perfil-avatar" id="perfil-avatar" aria-hidden="true">A</div>
+                    <div>
+                        <h3 id="perfil-nombre-vista">Nombre</h3>
+                        <p class="perfil-correo" id="perfil-correo-vista">correo@ejemplo.com</p>
+                        <p class="perfil-fecha" id="perfil-fecha-vista"></p>
+                    </div>
+                </div>
+
+                <div class="perfil-acciones">
+                    <button type="button" class="perfil-btn" id="perfil-editar">Editar perfil</button>
+                    <button type="button" class="perfil-btn perfil-btn-secundario" id="perfil-cerrar-sesion">Cerrar sesión</button>
+                    <button type="button" class="perfil-btn perfil-btn-peligro" id="perfil-eliminar">Eliminar cuenta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="footer">
+        <p>&copy; 2026 PixelRealm. Todos los derechos reservados.</p>
+        <p>Diseñado para mejoras la experiencia Gamer.</p>
+    </footer>
+
+    <script src="perfil.js"></script>
+</body>
+</html>

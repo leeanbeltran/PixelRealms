@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas de videojuegos 2026 | PixelRealm</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <meta name="description" content="Reseñas y opiniones de los videojuegos más recientes de 2026">
+</head>
+<body>
+
+    <!-- Encabezado y Menú de Navegación -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html" class="logo-link"><h1>Pixel<span>Realm</span></h1></a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="index.html#noticias">Noticias</a></li>
+                <li><a href="index.html#juegos">Juegos</a></li>
+                <li><a href="#dejar-resena">Deja tu reseña</a></li>
+                <li><a href="index.html#perfil">Perfil</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Portada de la sección -->
+    <section class="detalle-hero">
+        <img src="imagenes/resena.jpg" alt="Reseñas de videojuegos">
+        <div class="detalle-hero-text">
+            <h2>Reseñas de videojuegos 2026</h2>
+            <p>Opiniones honestas de los lanzamientos más importantes del año.</p>
+        </div>
+    </section>
+
+    <!-- Contenido de la página -->
+    <main class="detalle">
+        <a href="index.html#noticias" class="volver">&larr; Volver a noticias</a>
+
+        <p class="detalle-intro">
+            En PixelRealm analizamos cada juego sin filtros: gráficos, historia,
+            jugabilidad y rendimiento. Estas son las reseñas destacadas de este 2026.
+        </p>
+
+        <div class="detalle-lista">
+            <article class="detalle-item">
+                <h3>Fornite</h3>
+                <p class="puntuacion">Puntuación: <strong>9 / 10</strong></p>
+                <p>Un Battleroyale donde puedes construir, pero se dificulta cuando llegas a rangos muy altos y te puedes llegar a estresar.</p>
+            </article>
+
+            <article class="detalle-item">
+                <h3>Gear of War E-Day</h3>
+                <p class="puntuacion">Puntuación: <strong>9.5 / 10</strong></p>
+                <p>Una precuela muy esperada ya que explica como surgió la saga de Gears of War y fue muy esperada por sus fans y al igual en mi caso.</p>
+            </article>
+
+            <article class="detalle-item">
+                <h3>We become what we behold</h3>
+                <p class="puntuacion">Puntuación: <strong>8 / 10</strong></p>
+                <p>Un juego con moraleja sobre la sociedad y como nos dejamos influenciar principalmente de manera negativa por ella, pero es un juego que solo se puede jugar una sola vez y solo tiene un final.La duración de este juego es muy corta.</p>
+            </article>
+        </div>
+
+        <!-- Apartado para dejar tu propia reseña -->
+        <section id="dejar-resena" class="resena-form-section">
+            <h2>Deja tu reseña</h2>
+            <p class="detalle-intro">
+                 Déjanos alguna opinión de algún videojuego que hayas jugado para la comunidad
+                de PixelRealm.
+            </p>
+
+            <form id="form-resena" class="resena-form">
+                <div class="form-group">
+                    <label for="nombre">Tu nombre</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="40"
+                           placeholder="Ej. Alex" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="juego">Videojuego</label>
+                    <input type="text" id="juego" name="juego" maxlength="60"
+                           placeholder="Ej. Eclipse Nexus" required>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="puntuacion">Puntuación</label>
+                    <select id="puntuacion" name="puntuacion" required>
+                        <option value="">Selecciona una nota</option>
+                        <option value="10">10 - Goty</option>
+                        <option value="9">9 - Excelente</option>
+                        <option value="8">8 - Muy bueno</option>
+                        <option value="7">7 - Bueno</option>
+                        <option value="6">6 - Aceptable</option>
+                        <option value="5">5 - Regular</option>
+                        <option value="4">4 - Flojo</option>
+                        <option value="3">3 - Malo</option>
+                        <option value="2">2 - Muy malo</option>
+                        <option value="1">1 - Evítalo</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="comentario">Tu reseña</label>
+                    <textarea id="comentario" name="comentario" rows="5" maxlength="150"
+                              placeholder="Cuéntanos qué te pareció el juego..." required></textarea>
+                    <small class="form-ayuda">Máximo 150 caracteres.</small>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <button type="submit" class="btn">Publicar reseña</button>
+                    <p id="form-mensaje" class="form-mensaje" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+        <!-- Reseñas escritas por los visitantes -->
+        <section class="resenas-comunidad">
+            <h2>Reseñas de la comunidad</h2>
+            <p id="sin-resenas" class="detalle-intro">
+                Todavía no hay reseñas. ¡Sé el primero en dejar la tuya!
+            </p>
+            <div id="lista-resenas" class="detalle-lista"></div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="footer">
+        <p>&copy; 2026 PixelRealm. Todos los derechos reservados.</p>
+        <p>Diseñado para mejoras la experiencia Gamer.</p>
+    </footer>
+
+    <script src="resenas.js"></script>
+</body>
+</html>

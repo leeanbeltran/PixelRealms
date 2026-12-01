@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas de Juegos Demo e Indie | PixelRealm</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <meta name="description" content="Reseñas de la comunidad sobre los juegos demo e indie de PixelRealm">
+</head>
+<body>
+
+    <!-- Encabezado y Menú de Navegación -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html" class="logo-link"><h1>Pixel<span>Realm</span></h1></a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="index.html#noticias">Noticias</a></li>
+                <li><a href="#dejar-resena-juegos">Deja tu reseña</a></li>
+                <li><a href="index.html#perfil">Perfil</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Portada de la sección -->
+    <section class="detalle-hero">
+        <img src="imagenes/indie.jpg" alt="Juegos demo e indie">
+        <div class="detalle-hero-text">
+            <h2>Juegos Demo / Indie</h2>
+            <p>Opiniones de la comunidad sobre los juegos independientes y o demos.</p>
+        </div>
+    </section>
+
+    <!-- Contenido de la página -->
+    <main class="detalle">
+        <a href="index.html#juegos" class="volver">&larr; Volver a juegos</a>
+
+        <p class="detalle-intro">
+            Aquí puedes leer lo que otros jugadores opinan sobre los juegos demo e indie
+            de PixelRealm, y también dejar tu propia reseña para ayudar a la comunidad.
+        </p>
+
+        <!-- Reseñas de la comunidad -->
+        <section class="juegos-resenas" id="resenas-juegos">
+            <h3>Reseñas de la comunidad</h3>
+            <p class="section-intro">
+                Lee lo que opinan otros jugadores o comparte tu propia experiencia.
+            </p>
+
+            <div class="juego-filtros" id="filtros-juegos" role="group" aria-label="Filtrar reseñas por juego">
+                <button type="button" class="filtro-juego activo" data-filtro="todos">Todas</button>
+                <button type="button" class="filtro-juego" data-filtro="Hollow Knight">Hollow Knight</button>
+                <button type="button" class="filtro-juego" data-filtro="Factorio">Factorio</button>
+                <button type="button" class="filtro-juego" data-filtro="Balatro">Balatro</button>
+                <button type="button" class="filtro-juego" data-filtro="Otro">Otro</button>
+            </div>
+
+            <p id="sin-resenas-juegos" class="juego-sin-resenas">
+                Todavía no hay reseñas. ¡Sé el primero en dejar la tuya!
+            </p>
+            <div id="lista-resenas-juegos" class="juego-resenas-lista"></div>
+        </section>
+
+        <!-- Formulario para dejar una reseña -->
+        <section class="juegos-form" id="dejar-resena-juegos">
+            <h3>Deja tu reseña</h3>
+            <p class="juego-form-nota">
+                Cuéntanos qué te pareció el juego. Tu reseña se guarda en este navegador.
+            </p>
+
+            <form id="form-resena-juego-indie" class="resena-form">
+                <div class="form-group">
+                    <label for="nombre-juego">Tu nombre</label>
+                    <input type="text" id="nombre-juego" name="nombre-juego" maxlength="40"
+                           placeholder="Ej. Alex" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="juego-resena">Juego</label>
+                    <select id="juego-resena" name="juego-resena" required>
+                        <option value="">Selecciona un juego</option>
+                        <option value="Atrapa el Pixel">Atrapa el Pixel (Demo)</option>
+                        <option value="Serpiente Neón">Serpiente Neón (Indie)</option>
+                        <option value="Memoria Pixel">Memoria Pixel (Demo)</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="puntuacion-juego">Puntuación</label>
+                    <select id="puntuacion-juego" name="puntuacion-juego" required>
+                        <option value="">Selecciona una nota</option>
+                        <option value="10">10 - Goty</option>
+                        <option value="9">9 - Excelente</option>
+                        <option value="8">8 - Muy bueno</option>
+                        <option value="7">7 - Bueno</option>
+                        <option value="6">6 - Aceptable</option>
+                        <option value="5">5 - Regular</option>
+                        <option value="4">4 - Flojo</option>
+                        <option value="3">3 - Malo</option>
+                        <option value="2">2 - Muy malo</option>
+                        <option value="1">1 - Evítalo</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="comentario-juego">Tu reseña</label>
+                    <textarea id="comentario-juego" name="comentario-juego" rows="4" maxlength="500"
+                              placeholder="Cuéntanos qué te pareció el juego..." required></textarea>
+                    <small class="form-ayuda">Máximo 500 caracteres.</small>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <button type="submit" class="btn">Publicar reseña</button>
+                    <p id="form-mensaje-juego" class="form-mensaje" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="footer">
+        <p>&copy; 2026 PixelRealm. Todos los derechos reservados.</p>
+        <p>Diseñado para mejoras la experiencia Gamer.</p>
+    </footer>
+
+    <script src="juegos.js"></script>
+</body>
+</html>
