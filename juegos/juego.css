@@ -1,0 +1,346 @@
+/* Estilos compartidos de las páginas de juegos demo / indie */
+
+.juego-main {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.juego-main .volver {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #8257e5;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.juego-main .volver:hover {
+    color: #996dff;
+}
+
+.juego-main h1 {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+.juego-descripcion {
+    color: #a8a8b3;
+    margin-bottom: 1.5rem;
+}
+
+.juego-panel {
+    background-color: #202024;
+    border: 1px solid #29292e;
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.juego-hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.hud-item {
+    flex: 1;
+    min-width: 110px;
+    background-color: #121214;
+    border: 1px solid #29292e;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    text-align: center;
+}
+
+.hud-item span {
+    display: block;
+    color: #737380;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.hud-item strong {
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+/* --- Atrapa el Pixel --- */
+.tablero {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    background-color: #0b0b0e;
+    background-image:
+        linear-gradient(rgba(130, 87, 229, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 87, 229, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border: 1px solid #29292e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.objetivo {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #8257e5, #e056a0);
+    border: 2px solid #c4b5fd;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(130, 87, 229, 0.7);
+    transition: transform 0.1s;
+    user-select: none;
+}
+
+.objetivo:hover {
+    transform: scale(1.08);
+}
+
+.objetivo:active {
+    transform: scale(0.92);
+}
+
+.objetivo.oculto {
+    display: none;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: rgba(10, 10, 14, 0.88);
+}
+
+.overlay.oculto {
+    display: none;
+}
+
+.overlay h2 {
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.overlay p {
+    color: #c4c4cc;
+    max-width: 420px;
+}
+
+.overlay .record {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+/* --- Serpiente Neón --- */
+.lienzo-snake {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    background-color: #0b0b0e;
+    border: 1px solid #29292e;
+    border-radius: 12px;
+    touch-action: none;
+}
+
+.dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 62px);
+    grid-template-rows: repeat(2, 52px);
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.dpad button {
+    background-color: #29292e;
+    border: 1px solid #3a3a44;
+    color: #e1e1e6;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dpad button:hover,
+.dpad button:active {
+    background-color: #8257e5;
+}
+
+.dpad .arriba {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.dpad .izquierda {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.dpad .abajo {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.dpad .derecha {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* --- Memoria Pixel --- */
+.memoria-tablero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.memoria-carta {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 700px;
+}
+
+.memoria-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+}
+
+.memoria-carta.volteada .memoria-interior,
+.memoria-carta.encontrada .memoria-interior {
+    transform: rotateY(180deg);
+}
+
+.memoria-cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    font-size: 1.9rem;
+}
+
+.memoria-frente {
+    background: linear-gradient(135deg, #2a2a32, #202024);
+    border: 1px solid #3a3a44;
+    color: #8257e5;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.memoria-carta:hover .memoria-frente {
+    border-color: #8257e5;
+}
+
+.memoria-atras {
+    background-color: #8257e5;
+    border: 1px solid #996dff;
+    transform: rotateY(180deg);
+}
+
+.memoria-carta.encontrada .memoria-atras {
+    background-color: #1f9d6b;
+    border-color: #4ade80;
+}
+
+.memoria-mensaje {
+    margin-top: 1.2rem;
+    text-align: center;
+    font-weight: bold;
+    min-height: 1.4em;
+    color: #4ade80;
+}
+
+/* Botones generales de los juegos */
+.juego-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+}
+
+.juego-botones .btn {
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.btn-secundario {
+    display: inline-block;
+    background-color: transparent;
+    border: 1px solid #8257e5;
+    color: #c4b5fd;
+    padding: 0.8rem 1.8rem;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-secundario:hover {
+    background-color: #8257e5;
+    color: #fff;
+}
+
+.instrucciones {
+    margin-top: 1rem;
+    color: #737380;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.instrucciones kbd {
+    background-color: #121214;
+    border: 1px solid #3a3a44;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    color: #e1e1e6;
+    font-family: monospace;
+}
+
+/* Adaptabilidad para móviles */
+@media (max-width: 768px) {
+    .juego-main h1 {
+        font-size: 1.6rem;
+    }
+
+    .juego-panel {
+        padding: 1rem;
+    }
+
+    .tablero {
+        height: 320px;
+    }
+
+    .memoria-tablero {
+        gap: 0.5rem;
+    }
+
+    .memoria-cara {
+        font-size: 1.5rem;
+    }
+}
